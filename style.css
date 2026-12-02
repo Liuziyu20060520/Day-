@@ -1082,3 +1082,167 @@ a {
         transform: rotate(0deg);
     }
 }
+/* ===== 悬停切换照片 ===== */
+.ps-img {
+  width: 320px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.ps-img:not(.active) {
+  display: none;
+}
+.products-page {
+  padding: 40px 20px;
+  background-color: #f4f4f4;
+}
+.page-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 500;
+  margin:0 0 20px;
+}
+
+/* 筛选按钮 */
+.product-filter {
+  width: 340px;
+  height: 32px;
+  margin: 0 auto 40px;
+  display: flex;
+  border-radius: 30px;
+  background: #eeeeee;
+  overflow: hidden;
+}
+.product-filter input {
+  display: none;
+}
+.product-filter label {
+  width: 33.333%;
+  height: 32px;
+  line-height: 32px;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+#all:checked + label,
+#classic:checked + label,
+#seasonal:checked + label {
+  background: #f8d7e0;
+}
+
+/* 卡片网格布局，3列 */
+.product-grid {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+}
+
+/* 卡片样式：圆角、阴影 */
+.product-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  text-align: center;
+}
+.product-card img {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+.product-info h3 {
+  margin:10px 0 4px;
+  font-size:15px;
+}
+.product-info p {
+  font-size:12px;
+  color:#666;
+  line-height:1.4;
+}
+
+/* 筛选隐藏逻辑 */
+#classic:checked ~ .product-grid .seasonal-card {
+  display: none;
+}
+#seasonal:checked ~ .product-grid .classic-card {
+  display: none;
+}
+
+/* 手机端自动变成1列 */
+@media(max-width:600px){
+  .product-grid{
+    grid-template-columns: 1fr;
+  }
+}
+.product-filter {
+  width: 340px;
+  height: 32px;
+  margin: 0 auto 40px;
+  display: flex;
+  border-radius: 30px;
+  background: #eeeeee;
+  overflow: hidden;
+}
+.filter-link {
+  width: 33.333%;
+  height: 32px;
+  line-height: 32px;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  color: #222;
+}
+.filter-link.active,
+.filter-link:hover {
+  background: #f8d7e0;
+}
+.return-btn{
+  display:inline-block;
+  padding:8px 32px;
+  background:#fff;
+  border-radius:30px;
+  box-shadow:0 3px 8px rgba(0,0,0,0.08);
+  text-decoration:none;
+  color:#222;
+}
+.return-btn:hover{
+  background:#f8d7e0;
+}
+.product-card {
+  transition: transform 0.25s ease;
+}
+.product-card:hover {
+  transform: scale(1.04);
+}
+/* 产品卡片hover放大 */
+.product-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.product-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+/* My favorites 里面的图片hover放大 */
+.favorite-row img {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.favorite-row img:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+.location-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.location-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+/* 防止放大之后卡片被裁掉，一定要加这个 */
+.locations-grid {
+  overflow: visible;
+}

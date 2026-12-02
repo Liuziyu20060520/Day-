@@ -68,9 +68,11 @@
 
     </div>
 
-    <div class="story-image">
-        <img src="https://res.cloudinary.com/pfrbkwco/image/upload/v1791601064/%E4%BB%8B%E7%BB%8D.webp" alt="Day & Night Poetry store">
-    </div>
+    <div class="story-image photo-switch">
+      <img class="ps-img active" src="https://res.cloudinary.com/pfrbkwco/image/upload/v1791601064/%E4%BB%8B%E7%BB%8D.webp" alt="Day & Night Poetry store">
+      <img class="ps-img" src="https://res.cloudinary.com/pfrbkwco/image/upload/v1791601086/%E9%97%A8%E5%BA%971.webp" alt="照片2">
+      <img class="ps-img" src="https://res.cloudinary.com/pfrbkwco/image/upload/v1791601083/%E9%97%A8%E5%BA%972.webp" alt="照片3">
+</div>
 
 </section>  
 <section class="products-page" id="products">
@@ -79,17 +81,11 @@
 
     <!-- 只使用 HTML + CSS 的筛选 -->
     <div class="product-filter">
+    <a href="#products" class="filter-link active">ALL</a>
+    <a href="#products" class="filter-link">CLASSIC</a>
+    <a href="drink.html" class="filter-link">SEASONAL</a>
+</div>
 
-        <input type="radio" name="products" id="all" checked>
-        <label for="all">ALL</label>
-
-        <input type="radio" name="products" id="classic">
-        <label for="classic">CLASSIC</label>
-
-        <input type="radio" name="products" id="seasonal">
-        <label for="seasonal">SEASONAL</label>
-
-    </div>
 
 
     
@@ -651,6 +647,28 @@ Currently, Cha Yan Yue Se stores in Chongqing are launching a Butter Beer series
 
     </div>
 </div>
+<script>
+document.querySelectorAll('.photo-switch').forEach(function (wrap) {
+  var imgs = wrap.querySelectorAll('.ps-img');
+  var timer = null;
+  var idx = 0;
+
+  wrap.addEventListener('mouseenter', function () {
+    timer = setInterval(function () {
+      imgs[idx].classList.remove('active');
+      idx = (idx + 1) % imgs.length;
+      imgs[idx].classList.add('active');
+    }, 1000);
+  });
+
+  wrap.addEventListener('mouseleave', function () {
+    clearInterval(timer);
+    imgs[idx].classList.remove('active');
+    idx = 0;
+    imgs[0].classList.add('active');
+  });
+});
+</script>
 
 
 </body>
